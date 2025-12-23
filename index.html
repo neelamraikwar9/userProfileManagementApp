@@ -3,15 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Redux Cookie Counter</title>
+    <title>User Profile Management App</title>
   </head>
   <body>
     <main>
-      <h1>Cookie Counter</h1>
-      <button id="addCookie">Add Cookie</button>
-      <button id="removeCookie">Remove Cookie</button>
-      <h2 id="cookieCount"></h2>
+      <h1>Add Profile</h1>
+      <input type="number" id="profileNumber" placeholder="write a profile number"/>
+      <input type="text" id="profName" placeholder="Name"/>
+      <input type="number" id="proAge" placeholder="Age"/>
+      <button id="addProfileBtn">Add Profile</button>
+      
+      <h1>Remove Profile</h1>
+      <input type="number" id="profileNum" placeholder="write a profile number"/>
+      <button id="removeProfileBtn">Remove Profile</button>
+
+      <ul>
+        <li id="profileList"></li>
+      </ul>
+
+      <p id="averageAge">Average Age</p>
     </main>
+
 
     <script type="module" src="/src/main.js"></script>
   </body>

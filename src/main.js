@@ -1,32 +1,84 @@
 import { createStore } from 'redux';
-import cookieReducer from './cookieReducer.js';
+import profileReducer from './profileReducer'; 
+import { addProfile, removeProfile } from './action';
 
-const store = createStore(cookieReducer);
+const store= createStore(profileReducer, window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__())
 
 store.subscribe(() => {
-  // console.log(store.getState()));
-  updateCookieCount();
-});
+  console.log(store.getState());
 
-// store.dispatch({ type: 'cookies/added' });
-// store.dispatch({ type: 'cookies/added' });
-// store.dispatch({ type: 'cookies/removed' });
+  updateProfileList();
+  averageAgeHandler();
+})
 
-const cookieCount = document.getElementById('cookieCount');
-const addCookie = document.getElementById('addCookie');
-const removeCookie = document.getElementById('removeCookie');
+const profileNumber = document.querySelector("#profileNumber");
+const profName = document.querySelector("#profName");
+const proAge = document.querySelector("#proAge");
+const addProfileBtn = document.querySelector("#addProfileBtn");
 
-const addCookieHandler = () => {
-  store.dispatch({ type: 'cookies/added' });
-};
-const removeCookieHandler = () => {
-  store.dispatch({ type: 'cookies/removed' });
-};
+const profileNum = document.querySelector("#profileNum");
+const removeProfileBtn = document.querySelector("#removeProfileBtn");
+const profileList = document.querySelector("#profileList");
+const averageAge = document.querySelector("#averageAge");
 
-addCookie.addEventListener('click', addCookieHandler);
-removeCookie.addEventListener('click', removeCookieHandler);
 
-function updateCookieCount() {
-  const state = store.getState();
-  cookieCount.textContent = state.value;
+
+const handleAddProfile = () => {
+  const profNumValue = profileNumber.value; 
+  const profNameValue = profName.value; 
+  const profAgeValue = proAge.value; 
+
+  if(profNumValue && profNameValue && profAgeValue){
+    // store.dispatch({type: "ADD_PROFILE", payload: {profileId: profNumValue, name: profNameValue, age: profAgeValue}});
+
+    store.dispatch(addProfile({
+      profileId: profNumValue, 
+      name: profNameValue, 
+      age: profAgeValue
+    }));
+  }
 }
+
+addProfileBtn.addEventListener("click", handleAddProfile);
+
+const updateProfileList = () => {
+  const state = store.getState();
+  profileList.innerHTML = state.profile.map((pro) => {
+    return `<li>${pro.profileId}. ${pro.name}(${pro.age} years old)</li>`
+  }).join("");
+}
+
+updateProfileList();
+
+const handleRemoveProfile = () => {
+  const profileId = profileNum.value;
+  // const profNumValue = profileNumber.value;  
+  if(profileId){
+    // store.dispatch({type: "REMOVE_PROFILE", payload: profileId});
+
+    store.dispatch(removeProfile(profileId));
+  }
+}
+
+
+
+removeProfileBtn.addEventListener("click", handleRemoveProfile);
+
+
+const averageAgeHandler = () => {
+  const state = store.getState();
+  const profiles = state.profile; 
+  
+  if (profiles.length === 0) {
+    averageAge.textContent = "Average Age: No profiles";
+    return;
+  }
+  
+  const totalSum = profiles.reduce((sum, pro) => sum + Number(pro.age), 0);
+  const totalAverage = totalSum / profiles.length;
+  
+  console.log(totalAverage, "totalAverage");
+  averageAge.innerHTML = `<strong>Total Average Age: ${totalAverage.toFixed(1)}</strong>`;
+};
+
+
